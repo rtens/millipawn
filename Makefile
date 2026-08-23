@@ -1,25 +1,25 @@
-CXX = g++
-CXXFLAGS = -g
-SRCS = $(wildcard lib/src/*.cpp)
-TESTS = $(wildcard test/*.cpp)
-INCLUDES = $(wildcard lib/include/*.h)
-OBJS = $(SRCS:.cpp=.o)
-TEST_OBJS = $(TESTS:.cpp=.o)
+CXX = g++ -g
 
-# %: main/%.o $(OBJS)
-# 		$(CXX) $(CXXFLAGS) $< $(OBJS) -o bin/$@
+SOURCES = $(shell find lib/src -type f -name '*.cpp')
+OBJECTS = $(patsubst %.cpp,obj/%.o,$(SOURCES))
 
-perft: main/perft.o $(OBJS)
-		$(CXX) $(CXXFLAGS) main/perft.o $(OBJS) -o bin/perft
+TESTS = $(shell find test -type f -name '*.cpp')
+TEST_OBJECTS = $(patsubst %.cpp,obj/%.o,$(TESTS))
 
-test: main/test.o $(OBJS) $(TEST_OBJS)
-		$(CXX) $(CXXFLAGS) main/test.o $(OBJS) $(TEST_OBJS) -o bin/test
+%: bin/%
+	$<
 
-%.o: %.cpp $(INCLUDES)
-		$(CXX) $(CXXFLAGS) -c $< -o $@
+bin/test: obj/main/test.o $(OBJECTS) $(TEST_OBJECTS)
+	@mkdir -p $(dir $@)
+	$(CXX) $< $(OBJECTS) $(TEST_OBJECTS) -o $@
+
+bin/perft: obj/main/perft.o $(OBJECTS)
+	@mkdir -p $(dir $@)
+	$(CXX) $< $(OBJECTS) -o $@
+
+obj/%.o: %.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) -c $< -o $@
 
 clean:
-		rm -f $(OBJS) $(TEST_OBJS) main/*.o bin/*
-
-run: $(app)
-		bin/$(app)
+	rm -rf obj bin
