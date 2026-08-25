@@ -5,7 +5,7 @@
 namespace Chess {
 
 typedef uint8_t Piece;
-Piece Empty = 0;
+const Piece Empty = 0;
 
 enum Type : uint8_t {
 	Nobody = 0,
@@ -22,8 +22,8 @@ enum Color : uint8_t {
 	Black = 16,
 };
 
-inline Piece piece(Type t, Color c) { return Empty; }
-inline Color color(Piece p) { return White; }
-inline Type type(Piece p) { return Nobody; }
+inline Piece piece(Type t, Color c) { return ((uint8_t)t) | ((uint8_t)c); }
+inline Color color(Piece p) { return (Color)(p & 24); }
+inline Type type(Piece p) { return (Type)(p & 7); }
 
 }	 // namespace Chess

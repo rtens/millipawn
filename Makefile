@@ -3,6 +3,8 @@ CXX = g++ -g
 SOURCES = $(shell find lib/src -type f -name *.cpp)
 OBJECTS = $(patsubst %.cpp,obj/%.o,$(SOURCES))
 
+INCLUDES = $(shell find lib/include -type f -name *.h)
+
 TESTS = $(shell find test -type f -name *.cpp)
 TEST_OBJECTS = $(patsubst %.cpp,obj/%.o,$(TESTS))
 
@@ -25,7 +27,7 @@ bin/perft$(BIN_EXT): obj/main/perft.o $(OBJECTS)
 	@mkdir -p $(dir $@)
 	$(CXX) $< $(OBJECTS) -o $@
 
-obj/%.o: %.cpp
+obj/%.o: %.cpp $(INCLUDES)
 	@mkdir -p $(dir $@)
 	$(CXX) -c $< -o $@
 

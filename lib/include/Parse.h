@@ -8,10 +8,11 @@ using namespace std;
 
 namespace Chess::Parse {
 
-void board(string position, Board& board) {}
-Move move(string move) { return Move{}; }
-vector<Move> moves(string moves) { return {}; }
-Square square(string square) { return Nowhere; }
-Piece piece(string piece) { return Empty; }
+Square square(const string square);
+Type type(const char piece);
+Piece piece(const char piece);
+Move move(const string move);
+vector<Move> moves(const string moves);
+void board(const string fen, Board& board);
 
 }	 // namespace Chess::Parse

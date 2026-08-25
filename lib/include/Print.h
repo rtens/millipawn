@@ -8,10 +8,10 @@ using namespace std;
 
 namespace Chess::Print {
 
-string board(Board& board) { return ""; }
-string move(Move move) { return ""; }
-string moves(vector<Move> moves) { return ""; }
 string square(Square square) { return ""; }
 string piece(Piece piece) { return ""; }
+string move(Move move) { return ""; }
+string moves(vector<Move> moves) { return ""; }
+string board(Board& board) { return ""; }
 
 }	 // namespace Chess::Print

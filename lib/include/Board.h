@@ -1,10 +1,15 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
+using namespace std;
 
 #include "Piece.h"
 
 namespace Chess {
+
+const string StartingPosition =
+		"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
 typedef uint8_t Square;
 const Square Nowhere = 255;
@@ -17,26 +22,26 @@ struct Move {
 
 class Board {
  public:
-	enum CastleRights : uint8_t {
-		NoCastling = 0,
-		WhiteKing = 1,
-		WhiteQueen = 2,
-		BlackKing = 4,
-		BlackQueen = 8,
-	};
+	typedef uint8_t CastleRight;
+	const static CastleRight NoCastling = 0;
+	const static CastleRight WhiteKing = 1;
+	const static CastleRight WhiteQueen = 2;
+	const static CastleRight BlackKing = 4;
+	const static CastleRight BlackQueen = 8;
 
 	struct State {
-		CastleRights castle = NoCastling;
+		CastleRight castle = NoCastling;
 		uint8_t passant = Nowhere;
 	};
 
 	Piece pieces[64] = {};
-	State state;
-	Color turn;
-	Move last;
+	State state = {};
+	Color turn = White;
+	Move last = Move{};
 
-	void make(Move move) {}
-	void undo() {}
+	void make(Move move);
+	void undo();
+	void reset();
 };
 
 }	 // namespace Chess
