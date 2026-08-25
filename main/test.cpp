@@ -1,9 +1,6 @@
-#include "../lib/include/Board.h"
-#include "../lib/include/Engine.h"
-#include "../lib/include/Game.h"
-#include "../lib/include/Parse.h"
-#include "../lib/include/Piece.h"
-#include "../lib/include/Print.h"
-#include "../lib/include/Puzzle.h"
+#include <iostream>
+using namespace std;
 
-int main() {}
+#include "../test/lib.h"
+
+int main() { return run(); }

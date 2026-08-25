@@ -1,0 +1,59 @@
+#pragma once
+
+#include <functional>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Test {
+	const char* name;
+	void (*function)();
+};
+
+inline vector<Test>& tests() {
+	static vector<Test> tests;
+	return tests;
+}
+
+struct Register {
+	Register(const char* name, void (*function)()) {
+		tests().push_back({name, function});
+	}
+};
+
+inline void should(const string actual, const string expected, const char* file,
+									 int line) {
+	if (actual != expected) {
+		throw string(file) + ":" + to_string(line) + "\n  " + actual + "\n  " +
+				expected;
+	}
+}
+
+inline void should(int actual, int expected, const char* file, int line) {
+	should(to_string(actual), to_string(expected), file, line);
+}
+
+inline int run() {
+	int failures = 0;
+
+	for (const auto& test : tests()) {
+		try {
+			test.function();
+			cout << '.';
+		} catch (const string& e) {
+			failures++;
+			cout << endl << "X " << test.name << ": " << e;
+		}
+	}
+	cout << endl << endl;
+
+	return failures;
+}
+
+#define it(name)                                \
+	static void name();                           \
+	static Register register_##name(#name, name); \
+	static void name()
+
+#define eq(actual, expected) should(actual, expected, __FILE__, __LINE__);
