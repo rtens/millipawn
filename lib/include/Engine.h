@@ -1,12 +1,14 @@
 #pragma once
 
-#include "Game.h"
+#include "Board.h"
+
+namespace Chess {
 
 class Engine {
  public:
-  Engine(Game* game);
-  Move respond();
-
- private:
-  Game* game;
+	Move best() { return Move{}; }
+	Move random() { return Move{}; }
+	int8_t evaluate() { return 0; }
 };
+
+}	 // namespace Chess

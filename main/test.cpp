@@ -1,44 +1,9 @@
-#include <functional>
-#include <iostream>
-#include <numeric>
-#include <vector>
-using namespace std;
-
+#include "../lib/include/Board.h"
+#include "../lib/include/Engine.h"
 #include "../lib/include/Game.h"
-#include "../test/base.h"
+#include "../lib/include/Parse.h"
+#include "../lib/include/Piece.h"
+#include "../lib/include/Print.h"
+#include "../lib/include/Puzzle.h"
 
-void readFen();
-void readPgn();
-void moving();
-void pawnMoves();
-void knightMoves();
-void bishopMoves();
-void rookMoves();
-void queenMoves();
-void kingMoves();
-void castling();
-void enPassant();
-void undo();
-void illegalMoves();
-void gameOver();
-void puzzle();
-
-int main() {
-	readFen();
-	readPgn();
-	moving();
-	pawnMoves();
-	knightMoves();
-	bishopMoves();
-	rookMoves();
-	queenMoves();
-	kingMoves();
-	castling();
-	enPassant();
-	undo();
-	illegalMoves();
-	gameOver();
-	puzzle();
-
-	cout << endl;
-}
+int main() {}
