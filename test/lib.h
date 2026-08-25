@@ -43,7 +43,7 @@ inline int run() {
 			cout << '.';
 		} catch (const string& e) {
 			failures++;
-			cout << endl << "X " << test.name << ": " << e;
+			cout << endl << "X " << test.name << ": " << e << endl;
 		}
 	}
 	cout << endl << endl;
