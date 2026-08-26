@@ -11,6 +11,6 @@ it(parses_valid_squares) {
 }
 
 it(ignores_invalid_squares) {
-	eq(Parse::square("n1"), 69);
-	eq(Parse::square("a9"), 248);
+	eq(Parse::square("n1"), Nowhere);
+	eq(Parse::square("a9"), Nowhere);
 }

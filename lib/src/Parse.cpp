@@ -6,7 +6,12 @@
 using namespace Chess;
 
 Square Chess::Parse::square(const string s) {
-	return (s[0] - 'a') + (8 - (s[1] - '0')) * 8;
+	if (s.length() < 2) return Nowhere;
+	const uint8_t file = s[0] - 'a';
+	if (file > 7) return Nowhere;
+	const uint8_t rank = s[1] - '0';
+	if (rank > 8) return Nowhere;
+	return file + (8 - rank) * 8;
 }
 
 Type Parse::type(const char p) {
@@ -31,6 +36,7 @@ Move Parse::move(const string move) {
 	if (move.length() == 5) {
 		return Move{square(move), square(move.substr(2)), type(move[4])};
 	}
+	if (move.length() < 4) return Move{};
 	return Move{square(move), square(move.substr(2))};
 }
 

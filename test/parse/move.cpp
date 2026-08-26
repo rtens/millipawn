@@ -9,8 +9,13 @@ it(parses_valid_move) {
 }
 
 it(ignore_invalid_move) {
-	eq(Parse::move("n1a9").from, 69);
-	eq(Parse::move("n1a9").to, 248);
+	eq(Parse::move("5").from, Nowhere);
+	eq(Parse::move("b5").from, Nowhere);
+	eq(Parse::move("b9").from, Nowhere);
+	eq(Parse::move("b51").to, Nowhere);
+	eq(Parse::move("n12a9").from, Nowhere);
+	eq(Parse::move("n12a9").to, Nowhere);
+	eq(Parse::move("n12a9").promote, Nobody);
 }
 
 it(parses_move_with_promotion) {
