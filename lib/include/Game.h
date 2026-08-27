@@ -40,7 +40,7 @@ class Game {
 	bool addJump(Square from, vector<Move>& moves, int8_t r, int8_t c,
 							 bool capture = true, Type promote = Nobody);
 
-	vector<Move> filterLegals(vector<Move> moves);
+	void filterLegals(vector<Move>& moves);
 	bool isLegal(Move move);
 	vector<Move> attacks();
 };

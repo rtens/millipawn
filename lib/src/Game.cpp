@@ -1,6 +1,9 @@
 #include "../include/Game.h"
 using namespace Chess;
 
+#include <algorithm>
+using namespace std;
+
 Game::Game(Board* b) { board = b; }
 
 vector<Move> Game::moves() {
@@ -10,23 +13,21 @@ vector<Move> Game::moves() {
 			addMoves(i, moves);
 		}
 	}
-	return filterLegals(moves);
+	filterLegals(moves);
+	return moves;
 }
 
 vector<Move> Game::moves(Square s) {
 	vector<Move> moves;
 	addMoves(s, moves);
-	return filterLegals(moves);
+	filterLegals(moves);
+	return moves;
 }
 
-vector<Move> Game::filterLegals(vector<Move> moves) {
-	vector<Move> legals;
-	for (Move m : moves) {
-		if (isLegal(m)) {
-			legals.push_back(m);
-		}
-	}
-	return legals;
+void Game::filterLegals(vector<Move>& moves) {
+	moves.erase(std::remove_if(moves.begin(), moves.end(),
+														 [this](Move m) { return !isLegal(m); }),
+							moves.end());
 }
 
 Game::Result Game::result() { return Ongoing; }
