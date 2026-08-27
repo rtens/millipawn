@@ -3,13 +3,30 @@ using namespace Chess;
 
 Game::Game(Board* b) { board = b; }
 
-vector<Move> Game::moves() { return {}; }
+vector<Move> Game::moves() {
+	vector<Move> moves;
+	for (uint8_t i = 0; i < 64; i++) {
+		if (color(board->pieces[i]) == board->turn) {
+			addMoves(i, moves);
+		}
+	}
+	return filterLegals(moves);
+}
 
 vector<Move> Game::moves(Square s) {
 	vector<Move> moves;
 	addMoves(s, moves);
+	return filterLegals(moves);
+}
 
-	return moves;
+vector<Move> Game::filterLegals(vector<Move> moves) {
+	vector<Move> legals;
+	for (Move m : moves) {
+		if (isLegal(m)) {
+			legals.push_back(m);
+		}
+	}
+	return legals;
 }
 
 Game::Result Game::result() { return Ongoing; }
@@ -143,4 +160,30 @@ bool Game::addJump(Square from, vector<Move>& moves, int8_t r, int8_t c,
 
 	moves.push_back(Move{from, to, promote});
 	return true;
+}
+
+bool Game::isLegal(Move m) {
+	board->make(m);
+	for (Move a : attacks()) {
+		Piece attacked = board->pieces[a.to];
+		if (type(attacked) == King) {
+			board->undo();
+			return false;
+		}
+	}
+	board->undo();
+	return true;
+}
+
+vector<Move> Game::attacks() {
+	vector<Move> attacks;
+
+	for (uint8_t i = 0; i < 64; i++) {
+		uint8_t attacker = board->pieces[i];
+		if (color(attacker) != board->turn) continue;
+
+		addMoves(i, attacks);
+	}
+
+	return attacks;
 }
