@@ -2,15 +2,19 @@
 
 ## Current
 
+- Refactor into smaller classes
+  - [ ] Game::moves
+	  - [ ] castling
+		- [ ] en passant
+  - [ ] Game::isOver
+	- [ ] Puzzle::propose
+	- [ ] Puzzle::respond
+	- [ ] Puzzle::undo
+	- [ ] Puzzle::reset
+	- [ ] Puzzle::hint
 
-## Planned: Puzzle
 
-- Seperate proposal and response
-
-
-## Ideas: AI
-
-- Random response
+## Ideas: Engine
 
 - Best evaluation response
 
@@ -37,12 +41,14 @@
 
 ## Ideas
 
-- Refactor into Board, Piece, Move, Game, Parser, Printer (in namespace Chess)
-
 - Export PGN of game
 
 
 ## Completed
+
+- Puzzle: Seperate proposal and response
+
+- Engine: Random response
 
 - Fix move generation
 	- Initial Position
