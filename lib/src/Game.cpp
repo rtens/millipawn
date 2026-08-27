@@ -24,6 +24,8 @@ void Game::addMoves(Square square, vector<Move>& moves) {
 			return bishopMoves(square, moves);
 		case Queen:
 			return queenMoves(square, moves);
+		case King:
+			return kingMoves(square, moves);
 	}
 }
 
@@ -44,6 +46,17 @@ void Game::bishopMoves(Square square, vector<Move>& moves) {
 void Game::queenMoves(Square square, vector<Move>& moves) {
 	rookMoves(square, moves);
 	bishopMoves(square, moves);
+}
+
+void Game::kingMoves(Square square, vector<Move>& moves) {
+	addJump(square, moves, -1, -1);
+	addJump(square, moves, -1, 0);
+	addJump(square, moves, -1, 1);
+	addJump(square, moves, 0, -1);
+	addJump(square, moves, 0, 1);
+	addJump(square, moves, 1, -1);
+	addJump(square, moves, 1, 0);
+	addJump(square, moves, 1, 1);
 }
 
 void Game::addSlide(Square from, vector<Move>& moves, int8_t r, int8_t c) {
