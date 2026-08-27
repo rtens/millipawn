@@ -28,6 +28,8 @@ void Game::addMoves(Square square, vector<Move>& moves) {
 			return kingMoves(square, moves);
 		case Knight:
 			return knightMoves(square, moves);
+		case Pawn:
+			return pawnMoves(square, moves);
 	}
 }
 
@@ -70,6 +72,47 @@ void Game::knightMoves(Square square, vector<Move>& moves) {
 	addJump(square, moves, 1, 2);
 	addJump(square, moves, 2, -1);
 	addJump(square, moves, 2, 1);
+}
+
+void Game::pawnMoves(Square square, vector<Move>& moves) {
+	uint8_t piece = board->pieces[square];
+
+	int8_t step = 1;
+	uint8_t startRow = 1;
+	if (color(piece) == White) {
+		step = -1;
+		startRow = 6;
+	}
+
+	addPawnMove(square, moves, step, 0, false);
+
+	uint8_t row = square / 8;
+	uint8_t one = square + step * 8;
+	if (row == startRow && board->pieces[one] == Empty) {
+		addPawnMove(square, moves, step * 2, 0, false);
+	}
+
+	for (int8_t d : {-1, 1}) {
+		uint8_t to = square + step * 8 + d;
+		if (board->pieces[to] != Empty || to == board->state.passant) {
+			addPawnMove(square, moves, step, d);
+		}
+	}
+}
+
+void Game::addPawnMove(uint8_t from, vector<Move>& moves, uint8_t r, uint8_t c,
+											 bool capture) {
+	uint8_t row = from / 8 + r;
+
+	if (row == 0 || row == 7) {
+		addJump(from, moves, r, c, capture, Queen);
+		addJump(from, moves, r, c, capture, Rook);
+		addJump(from, moves, r, c, capture, Knight);
+		addJump(from, moves, r, c, capture, Bishop);
+
+	} else {
+		addJump(from, moves, r, c, capture);
+	}
 }
 
 void Game::addSlide(Square from, vector<Move>& moves, int8_t r, int8_t c) {
