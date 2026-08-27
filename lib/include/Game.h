@@ -31,6 +31,7 @@ class Game {
 	void bishopMoves(Square square, vector<Move>& moves);
 	void queenMoves(Square square, vector<Move>& moves);
 	void kingMoves(Square square, vector<Move>& moves);
+	void knightMoves(Square square, vector<Move>& moves);
 
 	void addSlide(Square from, vector<Move>& moves, int8_t r, int8_t c);
 	bool addJump(Square from, vector<Move>& moves, int8_t r, int8_t c,
