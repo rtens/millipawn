@@ -28,6 +28,7 @@ class Game {
 	void addMoves(Square s, vector<Move>& moves);
 
 	void rookMoves(Square square, vector<Move>& moves);
+	void bishopMoves(Square square, vector<Move>& moves);
 
 	void addSlide(Square from, vector<Move>& moves, int8_t r, int8_t c);
 	bool addJump(Square from, vector<Move>& moves, int8_t r, int8_t c,
