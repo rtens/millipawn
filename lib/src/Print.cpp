@@ -38,6 +38,8 @@ string Print::move(Move move) {
 }
 
 string Print::moves(vector<Move> moves) {
+	if (!moves.size()) return "";
+
 	stringstream ss;
 
 	for (Move m : moves) {

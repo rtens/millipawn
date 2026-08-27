@@ -15,12 +15,23 @@ class Game {
 		Checkmate = 2,
 	};
 
-	Game(Board b) {}
+	Game(Board* b);
 
-	vector<Move> moves() { return {}; }
-	vector<Move> moves(Square square) { return {}; }
-	Result result() { return Ongoing; }
-	Color winner() { return White; }
+	vector<Move> moves();
+	vector<Move> moves(Square square);
+	Result result();
+	Color winner();
+
+ private:
+	Board* board;
+
+	void addMoves(Square s, vector<Move>& moves);
+
+	void rookMoves(Square square, vector<Move>& moves);
+
+	void addSlide(Square from, vector<Move>& moves, int8_t r, int8_t c);
+	bool addJump(Square from, vector<Move>& moves, int8_t r, int8_t c,
+							 bool capture = true, Type promote = Nobody);
 };
 
 }	 // namespace Chess

@@ -3,6 +3,8 @@
 
 using namespace Chess;
 
+it(prints_no_moves) { eq(Print::moves({}), ""); }
+
 it(prints_several_moves) {
 	eq(Print::moves({
 				 Move{0, 63},
