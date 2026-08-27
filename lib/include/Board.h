@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 using namespace std;
 
 #include "Piece.h"
@@ -42,6 +43,16 @@ class Board {
 	void make(Move move);
 	void undo();
 	void reset();
+
+ private:
+	struct Event {
+		Move move;
+		Piece moved = Empty;
+		Piece capture = Empty;
+		State state;
+	};
+
+	vector<Event> history;
 };
 
 }	 // namespace Chess

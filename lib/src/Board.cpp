@@ -4,6 +4,8 @@ using namespace Chess;
 void Board::make(Move move) {
 	if (move.from > 63 || move.to > 63) return;
 	Piece p = pieces[move.from];
+	Piece captured = pieces[move.to];
+	history.push_back(Event{move, p, captured, state});
 
 	// Move and Capture
 	pieces[move.to] = p;
@@ -73,7 +75,57 @@ void Board::make(Move move) {
 	}
 }
 
-void Board::undo() {}
+void Board::undo() {
+	if (!history.size()) return;
+
+	Event e = history.back();
+	history.pop_back();
+
+	// Move, capture, and promotion
+	pieces[e.move.from] = e.moved;
+	pieces[e.move.to] = e.capture;
+
+	// State
+	state = e.state;
+
+	// En Passant
+	if (state.passant != Nowhere) {
+		if (color(pieces[e.move.from]) == White) {
+			pieces[state.passant + 8] = piece(Pawn, Black);
+		} else {
+			pieces[state.passant - 8] = piece(Pawn, White);
+		}
+	}
+
+	// Castling
+	if (e.move.from == 4 && e.moved == piece(King, Black)) {
+		if (e.move.to == 2) {
+			pieces[0] = pieces[3];
+			pieces[3] = Empty;
+		}
+		if (e.move.to == 6) {
+			pieces[7] = pieces[5];
+			pieces[5] = Empty;
+		}
+	}
+	if (e.move.from == 60 && e.moved == piece(King, White)) {
+		if (e.move.to == 58) {
+			pieces[56] = pieces[59];
+			pieces[59] = Empty;
+		}
+		if (e.move.to == 62) {
+			pieces[63] = pieces[61];
+			pieces[61] = Empty;
+		}
+	}
+
+	// Previous turn
+	if (turn == White) {
+		turn = Black;
+	} else {
+		turn = White;
+	}
+}
 
 void Board::reset() {
 	for (uint8_t i = 0; i < 64; i++) {
@@ -82,4 +134,5 @@ void Board::reset() {
 	state = State{};
 	turn = White;
 	last = Move{};
+	history = {};
 }
