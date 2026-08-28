@@ -3,7 +3,11 @@
 #include <map>
 using namespace std;
 
+#include "../lib/include/Board.h"
 #include "../lib/include/Game.h"
+#include "../lib/include/Parse.h"
+#include "../lib/include/Print.h"
+using namespace Chess;
 
 // From https://chessprogramming.org/Perft_Results
 
@@ -15,13 +19,14 @@ using namespace std;
 
 	> position fen <fen>     -- enter FEN
 	> d                      -- print the board
-	> go perft <depth1>      -- run perft at depth (1-based)
+	> go perft <depth>       -- run perft at depth
 
 	In main() add
 
-	Game g;
-	g.start("<fen>");
-	enumerate(g, <depth0>);  // This depth is 0-based
+	Board b;
+	Game g(&b);
+	Parse::board("<fen>", b);
+	enumerate(b, g, <depth>);
 
 	Use https://lichess.org/editor/<fen> to visualize
 
@@ -29,7 +34,7 @@ using namespace std;
 */
 
 map<vector<string>, vector<int>> tests = {
-		{{"Initial position", Game::STARTPOS},
+		{{"Initial position", StartingPosition},
 		 {20, 400, 8902, 197281, 4865609, 119060324}},
 		{{"Position 2",
 			"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - "},
@@ -44,16 +49,16 @@ map<vector<string>, vector<int>> tests = {
 		 {44, 1486, 62379, 2103487, 89941194}},
 };
 
-int countPositions(Game g, int depth) {
+int countPositions(Board& b, Game& g, int depth) {
 	if (!depth) {
 		return g.moves().size();
 	}
 
 	int sum = 0;
 	for (Move m : g.moves()) {
-		g.make(m);
-		sum += countPositions(g, depth - 1);
-		g.undo();
+		b.make(m);
+		sum += countPositions(b, g, depth - 1);
+		b.undo();
 	}
 
 	return sum;
@@ -61,8 +66,9 @@ int countPositions(Game g, int depth) {
 
 void perft(string name, string fen, vector<int> expecteds) {
 	cout << endl << name << endl;
-	Game g;
-	g.start(fen);
+	Board b;
+	Game g(&b);
+	Parse::board(fen, b);
 
 	int maxDepth = 4;
 	if (getenv("MAX_DEPTH")) {
@@ -74,7 +80,7 @@ void perft(string name, string fen, vector<int> expecteds) {
 
 		std::chrono::steady_clock::time_point begin =
 				std::chrono::steady_clock::now();
-		int positions = countPositions(g, i);
+		int positions = countPositions(b, g, i);
 		std::chrono::steady_clock::time_point end =
 				std::chrono::steady_clock::now();
 		auto time =
@@ -95,17 +101,17 @@ void perft(string name, string fen, vector<int> expecteds) {
 	}
 }
 
-void enumerate(Game g, int depth) {
+void enumerate(Board& b, Game& g, int depth) {
 	int sum = 0;
 	for (Move m : g.moves()) {
-		g.make(m);
+		b.make(m);
 		int positions = 1;
 		if (depth) {
-			positions = countPositions(g, depth - 1);
+			positions = countPositions(b, g, depth - 1);
 		}
 		sum += positions;
-		cout << Game::print(m) << ": " << positions << endl;
-		g.undo();
+		cout << Print::move(m) << ": " << positions << endl;
+		b.undo();
 	}
 
 	cout << endl << "Total: " << sum << endl;
@@ -115,4 +121,13 @@ int main() {
 	for (auto test : tests) {
 		perft(test.first[0], test.first[1], test.second);
 	}
+
+	// Board b;
+	// Game g(&b);
+	// Parse::board(
+	// 		"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - ", b);
+	// b.make(Parse::move("a1b1"));
+	// b.undo();
+	// cout << endl << Print::board(b) << endl;
+	// enumerate(b, g, 1);	 // This depth is 0-based
 }
