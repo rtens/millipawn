@@ -24,6 +24,7 @@ enum Color : uint8_t {
 
 inline Piece piece(Type t, Color c) { return ((uint8_t)t) | ((uint8_t)c); }
 inline Color color(Piece p) { return (Color)(p & 24); }
+inline Color other(Color c) { return (Color)(c ^ 24); }
 inline Type type(Piece p) { return (Type)(p & 7); }
 
 }	 // namespace Chess

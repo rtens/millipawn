@@ -92,6 +92,28 @@ void Game::kingMoves(Square square, vector<Move>& moves, bool capturing) {
 	addJump(square, moves, 1, -1);
 	addJump(square, moves, 1, 0);
 	addJump(square, moves, 1, 1);
+
+	if (capturing) return;
+
+	if (square == 4) {
+		castlingMove(square, moves, -1, Board::BlackQueen);
+		castlingMove(square, moves, 1, Board::BlackKing);
+	} else if (square == 60) {
+		castlingMove(square, moves, -1, Board::WhiteQueen);
+		castlingMove(square, moves, 1, Board::WhiteKing);
+	}
+}
+
+void Game::castlingMove(Square square, vector<Move>& moves, int8_t side,
+												Board::CastleRight right) {
+	if (!(board->state.castle & right)) return;
+	if (board->pieces[square + side] != Empty) return;
+
+	for (Move m : attacks(other(color(board->pieces[square])))) {
+		if (m.to == square) return;
+		if (m.to == square + side) return;
+	}
+	addJump(square, moves, 0, side * 2, false);
 }
 
 void Game::pawnMoves(Square square, vector<Move>& moves, bool capturing) {
@@ -171,7 +193,7 @@ bool Game::addJump(Square from, vector<Move>& moves, int8_t r, int8_t c,
 
 bool Game::isLegal(Move m) {
 	board->make(m);
-	for (Move a : attacks()) {
+	for (Move a : attacks(board->turn)) {
 		Piece attacked = board->pieces[a.to];
 		if (type(attacked) == King) {
 			board->undo();
@@ -182,13 +204,12 @@ bool Game::isLegal(Move m) {
 	return true;
 }
 
-vector<Move> Game::attacks() {
+vector<Move> Game::attacks(Color of) {
 	vector<Move> attacks;
 
 	for (uint8_t i = 0; i < 64; i++) {
 		uint8_t attacker = board->pieces[i];
-		if (color(attacker) != board->turn) continue;
-
+		if (color(attacker) != of) continue;
 		addMoves(i, attacks, true);
 	}
 

@@ -68,11 +68,7 @@ void Board::make(Move move) {
 	}
 
 	// Next turn
-	if (turn == White) {
-		turn = Black;
-	} else {
-		turn = White;
-	}
+	turn = other(turn);
 }
 
 void Board::undo() {
@@ -120,11 +116,7 @@ void Board::undo() {
 	}
 
 	// Previous turn
-	if (turn == White) {
-		turn = Black;
-	} else {
-		turn = White;
-	}
+	turn = other(turn);
 }
 
 void Board::reset() {

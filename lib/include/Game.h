@@ -32,6 +32,8 @@ class Game {
 	void queenMoves(Square square, vector<Move>& moves);
 	void knightMoves(Square square, vector<Move>& moves);
 	void kingMoves(Square square, vector<Move>& moves, bool capturing = false);
+	void castlingMove(Square square, vector<Move>& moves, int8_t side,
+										Board::CastleRight right);
 	void pawnMoves(Square square, vector<Move>& moves, bool capturing = false);
 	void addPawnMove(Square square, vector<Move>& moves, uint8_t r, uint8_t c,
 									 bool capture = true);
@@ -42,7 +44,7 @@ class Game {
 
 	void filterLegals(vector<Move>& moves);
 	bool isLegal(Move move);
-	vector<Move> attacks();
+	vector<Move> attacks(Color of);
 };
 
 }	 // namespace Chess

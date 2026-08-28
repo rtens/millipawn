@@ -4,7 +4,7 @@
 
 - Refactor into smaller classes
   - [ ] Game::moves
-	  - [ ] castling
+	  - [X] castling
 		- [ ] en passant
   - [ ] Game::isOver
 	- [ ] Puzzle::propose
