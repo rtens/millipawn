@@ -27,3 +27,11 @@ it(deals_with_pinned_checker) {
 		 "d3c4 d3d4 d3c3 d3e3 d3d2 d3e2");
 	eq(Print::moves(g.moves(Parse::square("a3"))), "");
 }
+
+it(knows_pawns_capture_diagonally) {
+	Board b;
+	Game g(&b);
+	Parse::board("///2ppp/2pk//4P/ b", b);
+	eq(Print::moves(g.moves(Parse::square("d4"))),
+		 "d4e4 d4c3 d4e3");
+}

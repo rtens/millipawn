@@ -25,14 +25,14 @@ class Game {
  private:
 	Board* board;
 
-	void addMoves(Square s, vector<Move>& moves);
+	void addMoves(Square s, vector<Move>& moves, bool capturing = false);
 
 	void rookMoves(Square square, vector<Move>& moves);
 	void bishopMoves(Square square, vector<Move>& moves);
 	void queenMoves(Square square, vector<Move>& moves);
-	void kingMoves(Square square, vector<Move>& moves);
 	void knightMoves(Square square, vector<Move>& moves);
-	void pawnMoves(Square square, vector<Move>& moves);
+	void kingMoves(Square square, vector<Move>& moves, bool capturing = false);
+	void pawnMoves(Square square, vector<Move>& moves, bool capturing = false);
 	void addPawnMove(Square square, vector<Move>& moves, uint8_t r, uint8_t c,
 									 bool capture = true);
 

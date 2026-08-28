@@ -25,8 +25,8 @@ vector<Move> Game::moves(Square s) {
 }
 
 void Game::filterLegals(vector<Move>& moves) {
-	moves.erase(std::remove_if(moves.begin(), moves.end(),
-														 [this](Move m) { return !isLegal(m); }),
+	moves.erase(remove_if(moves.begin(), moves.end(),
+												[this](Move m) { return !isLegal(m); }),
 							moves.end());
 }
 
@@ -34,7 +34,7 @@ Game::Result Game::result() { return Ongoing; }
 
 Color Game::winner() { return White; }
 
-void Game::addMoves(Square square, vector<Move>& moves) {
+void Game::addMoves(Square square, vector<Move>& moves, bool capturing) {
 	switch (type(board->pieces[square])) {
 		case Rook:
 			return rookMoves(square, moves);
@@ -42,12 +42,14 @@ void Game::addMoves(Square square, vector<Move>& moves) {
 			return bishopMoves(square, moves);
 		case Queen:
 			return queenMoves(square, moves);
-		case King:
-			return kingMoves(square, moves);
 		case Knight:
 			return knightMoves(square, moves);
+		case King:
+			return kingMoves(square, moves, capturing);
 		case Pawn:
-			return pawnMoves(square, moves);
+			return pawnMoves(square, moves, capturing);
+		case Nobody:
+			return;
 	}
 }
 
@@ -70,17 +72,6 @@ void Game::queenMoves(Square square, vector<Move>& moves) {
 	bishopMoves(square, moves);
 }
 
-void Game::kingMoves(Square square, vector<Move>& moves) {
-	addJump(square, moves, -1, -1);
-	addJump(square, moves, -1, 0);
-	addJump(square, moves, -1, 1);
-	addJump(square, moves, 0, -1);
-	addJump(square, moves, 0, 1);
-	addJump(square, moves, 1, -1);
-	addJump(square, moves, 1, 0);
-	addJump(square, moves, 1, 1);
-}
-
 void Game::knightMoves(Square square, vector<Move>& moves) {
 	addJump(square, moves, -2, -1);
 	addJump(square, moves, -2, 1);
@@ -92,7 +83,18 @@ void Game::knightMoves(Square square, vector<Move>& moves) {
 	addJump(square, moves, 2, 1);
 }
 
-void Game::pawnMoves(Square square, vector<Move>& moves) {
+void Game::kingMoves(Square square, vector<Move>& moves, bool capturing) {
+	addJump(square, moves, -1, -1);
+	addJump(square, moves, -1, 0);
+	addJump(square, moves, -1, 1);
+	addJump(square, moves, 0, -1);
+	addJump(square, moves, 0, 1);
+	addJump(square, moves, 1, -1);
+	addJump(square, moves, 1, 0);
+	addJump(square, moves, 1, 1);
+}
+
+void Game::pawnMoves(Square square, vector<Move>& moves, bool capturing) {
 	uint8_t piece = board->pieces[square];
 
 	int8_t step = 1;
@@ -102,19 +104,21 @@ void Game::pawnMoves(Square square, vector<Move>& moves) {
 		startRow = 6;
 	}
 
+	for (int8_t d : {-1, 1}) {
+		uint8_t to = square + step * 8 + d;
+		if (board->pieces[to] != Empty || to == board->state.passant) {
+			addPawnMove(square, moves, step, d);
+		}
+	}
+
+	if (capturing) return;
+
 	addPawnMove(square, moves, step, 0, false);
 
 	uint8_t row = square / 8;
 	uint8_t one = square + step * 8;
 	if (row == startRow && board->pieces[one] == Empty) {
 		addPawnMove(square, moves, step * 2, 0, false);
-	}
-
-	for (int8_t d : {-1, 1}) {
-		uint8_t to = square + step * 8 + d;
-		if (board->pieces[to] != Empty || to == board->state.passant) {
-			addPawnMove(square, moves, step, d);
-		}
 	}
 }
 
@@ -149,10 +153,12 @@ bool Game::addJump(Square from, vector<Move>& moves, int8_t r, int8_t c,
 	uint8_t col = from % 8 + c;
 	if (col < 0 || col > 7) return false;
 
+	Piece piece = board->pieces[from];
 	uint8_t to = row * 8 + col;
-	if (color(board->pieces[to]) == color(board->pieces[from])) return false;
+	Piece target = board->pieces[to];
+	if (color(target) == color(piece)) return false;
 
-	if (board->pieces[to] != Empty) {
+	if (target != Empty) {
 		if (capture) {
 			moves.push_back(Move{from, to, promote});
 		}
@@ -183,7 +189,7 @@ vector<Move> Game::attacks() {
 		uint8_t attacker = board->pieces[i];
 		if (color(attacker) != board->turn) continue;
 
-		addMoves(i, attacks);
+		addMoves(i, attacks, true);
 	}
 
 	return attacks;

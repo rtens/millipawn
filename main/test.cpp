@@ -3,4 +3,4 @@ using namespace std;
 
 #include "../test/lib.h"
 
-int main() { return run(); }
+int main() { return runAll(); }

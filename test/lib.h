@@ -34,17 +34,35 @@ inline void should(int actual, int expected, const char* file, int line) {
 	should(to_string(actual), to_string(expected), file, line);
 }
 
-inline int run() {
+inline int run(const Test& test) {
+	try {
+		test.function();
+		cout << '.';
+		return 0;
+
+	} catch (const string& e) {
+		cout << endl << "X " << test.name << ": " << e << endl;
+		return 1;
+	}
+}
+
+inline int runAll() {
 	int failures = 0;
 
 	for (const auto& test : tests()) {
-		try {
-			test.function();
-			cout << '.';
-		} catch (const string& e) {
-			failures++;
-			cout << endl << "X " << test.name << ": " << e << endl;
-		}
+		failures += run(test);
+	}
+	cout << endl << endl;
+
+	return failures;
+}
+
+inline int runOnly(string name) {
+	int failures = 0;
+
+	for (const auto& test : tests()) {
+		if (string(test.name) != name) continue;
+		failures += run(test);
 	}
 	cout << endl << endl;
 
