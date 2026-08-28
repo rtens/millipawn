@@ -3,9 +3,7 @@
 ## Current
 
 - Refactor into smaller classes
-  - [ ] Game::moves
-	  - [X] castling
-		- [ ] en passant
+  - [X] Game::moves
   - [ ] Game::isOver
 	- [ ] Puzzle::propose
 	- [ ] Puzzle::respond
