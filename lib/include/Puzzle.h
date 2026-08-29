@@ -14,13 +14,10 @@ class Puzzle {
 	bool solved = false;
 	bool firstTry = true;
 
-	Puzzle(Board b, string position, vector<Move> solution);
+	Puzzle(string position, vector<Move> solution);
 
 	void propose(Move m);
-	void respond();
-	void undo();
-	void reset();
-	Move hint();
+	Move next();
 };
 
 }	 // namespace Chess
