@@ -10,17 +10,17 @@ namespace Chess {
 
 class Puzzle {
  public:
-	bool correct;
-	bool solved;
-	bool firstTry;
+	bool correct = true;
+	bool solved = false;
+	bool firstTry = true;
 
-	Puzzle(Board b, string position, vector<Move> solution) {}
+	Puzzle(Board b, string position, vector<Move> solution);
 
-	void propose(Move m) {}
-	void respond() {}
-	void undo() {}
-	void reset() {}
-	Move hint() { return Move{}; }
+	void propose(Move m);
+	void respond();
+	void undo();
+	void reset();
+	Move hint();
 };
 
 }	 // namespace Chess
