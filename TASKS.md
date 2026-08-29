@@ -4,7 +4,7 @@
 
 - Refactor into smaller classes
   - [X] Game::moves
-  - [ ] Game::isOver
+  - [X] Game::result
 	- [ ] Puzzle::propose
 	- [ ] Puzzle::respond
 	- [ ] Puzzle::undo

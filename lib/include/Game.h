@@ -20,7 +20,6 @@ class Game {
 	vector<Move> moves();
 	vector<Move> moves(Square square);
 	Result result();
-	Color winner();
 
  private:
 	Board* board;

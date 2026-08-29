@@ -30,9 +30,17 @@ void Game::filterLegals(vector<Move>& moves) {
 							moves.end());
 }
 
-Game::Result Game::result() { return Ongoing; }
-
-Color Game::winner() { return White; }
+Game::Result Game::result() {
+	if (moves().size() == 0) {
+		for (Move m : attacks(other(board->turn))) {
+			if (type(board->pieces[m.to]) == King) {
+				return Checkmate;
+			}
+		}
+		return Stalemate;
+	}
+	return Ongoing;
+}
 
 void Game::addMoves(Square square, vector<Move>& moves, bool capturing) {
 	switch (type(board->pieces[square])) {
