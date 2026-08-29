@@ -6,8 +6,7 @@
 using namespace Chess;
 
 it(lists_en_passant) {
-	Board b;
+	Board b = Board::atPosition("///2Pp w - d6");
 	Game g(&b);
-	Parse::board("///2Pp w - d6", b);
 	eq(Print::moves(g.moves(Parse::square("c5"))), "c5d6 c5c6");
 }

@@ -23,10 +23,7 @@ using namespace Chess;
 
 	In main() add
 
-	Board b;
-	Game g(&b);
-	Parse::board("<fen>", b);
-	enumerate(b, g, <depth>);
+	enumerate("<fen>", <depth>);
 
 	Use https://lichess.org/editor/<fen> to visualize
 
@@ -66,9 +63,8 @@ int countPositions(Board& b, Game& g, int depth) {
 
 void perft(string name, string fen, vector<int> expecteds) {
 	cout << endl << name << endl;
-	Board b;
+	Board b = Board::atPosition(fen);
 	Game g(&b);
-	Parse::board(fen, b);
 
 	int maxDepth = 4;
 	if (getenv("MAX_DEPTH")) {
@@ -101,7 +97,10 @@ void perft(string name, string fen, vector<int> expecteds) {
 	}
 }
 
-void enumerate(Board& b, Game& g, int depth) {
+void enumerate(string fen, int depth) {
+	Board b = Board::atPosition(fen);
+	Game g(&b);
+
 	int sum = 0;
 	for (Move m : g.moves()) {
 		b.make(m);

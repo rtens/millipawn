@@ -48,7 +48,7 @@ string Print::moves(vector<Move> moves) {
 	return ss.str().substr(1);
 }
 
-string Print::board(Board& b) {
+string Print::position(Board& b) {
 	stringstream ss;
 
 	uint8_t empties = 0;

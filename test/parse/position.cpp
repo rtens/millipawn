@@ -5,7 +5,7 @@ using namespace Chess;
 
 it(parses_empty_board) {
 	Board b;
-	Parse::board("", b);
+	Parse::position("", b);
 	for (int i = 0; i < 64; i++) eq(b.pieces[i], Empty);
 	eq(b.turn, White);
 	eq(b.state.castle, Board::NoCastling);
@@ -14,7 +14,7 @@ it(parses_empty_board) {
 
 it(parses_starting_position) {
 	Board b;
-	Parse::board(StartingPosition, b);
+	Parse::position(StartingPosition, b);
 	eq(b.pieces[0], piece(Rook, Black));
 	eq(b.pieces[1], piece(Knight, Black));
 	eq(b.pieces[2], piece(Bishop, Black));
@@ -38,7 +38,7 @@ it(parses_starting_position) {
 
 it(includes_empty_squares) {
 	Board b;
-	Parse::board("R3p2Q/3k", b);
+	Parse::position("R3p2Q/3k", b);
 	eq(b.pieces[0], piece(Rook, White));
 	eq(b.pieces[1], Empty);
 	eq(b.pieces[2], Empty);
@@ -53,42 +53,38 @@ it(includes_empty_squares) {
 	eq(b.pieces[11], piece(King, Black));
 }
 
-it(resets_the_board) {
-	Board b;
-	Parse::board("R3p/P/", b);
-	Parse::board("3p//", b);
-	eq(b.pieces[0], Empty);
-	eq(b.pieces[3], piece(Pawn, Black));
-	eq(b.pieces[4], Empty);
-	eq(b.pieces[8], Empty);
-}
-
 it(parses_current_turn) {
 	Board b;
 	eq(b.turn, White);
-	Parse::board("/ b", b);
+	Parse::position("/ b", b);
 	eq(b.turn, Black);
 }
 
 it(parses_castling_righs) {
 	Board b;
 	eq(b.state.castle, Board::NoCastling);
-	Parse::board("/ w KQkq", b);
+
+	b = Board::atPosition("/ w KQkq");
 	eq(b.state.castle, Board::WhiteKing | Board::WhiteQueen | Board::BlackKing |
 												 Board::BlackQueen);
-	Parse::board("/ w Kq", b);
+
+	b = Board::atPosition("/ w Kq");
 	eq(b.state.castle, Board::WhiteKing | Board::BlackQueen);
-	Parse::board("/ w Q", b);
+
+	b = Board::atPosition("/ w Q");
 	eq(b.state.castle, Board::WhiteQueen);
-	Parse::board("/ w -", b);
+
+	b = Board::atPosition("/ w -");
 	eq(b.state.castle, Board::NoCastling);
 }
 
 it(parses_en_passant_square) {
 	Board b;
 	eq(b.state.passant, Nowhere);
-	Parse::board("/ w - e3", b);
+
+	b = Board::atPosition("/ w - e3");
 	eq(b.state.passant, 44);
-	Parse::board("/ w - -", b);
+
+	b = Board::atPosition("/ w - -");
 	eq(b.state.passant, Nowhere);
 }
