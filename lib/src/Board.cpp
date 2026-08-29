@@ -21,6 +21,8 @@ Board Board::fromMoves(vector<Move> moves) {
 
 void Board::make(Move move) {
 	if (move.from > 63 || move.to > 63) return;
+	last = move;
+
 	Piece p = pieces[move.from];
 	Piece captured = pieces[move.to];
 	history.push_back(Event{move, p, captured, state});
@@ -101,6 +103,12 @@ void Board::undo() {
 
 	Event e = history.back();
 	history.pop_back();
+
+	if (history.size()) {
+		last = history.back().move;
+	} else {
+		last = Move{};
+	}
 
 	// Move, capture, and promotion
 	pieces[e.move.from] = e.moved;
