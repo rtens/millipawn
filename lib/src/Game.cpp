@@ -108,6 +108,8 @@ void Game::castlingMove(Square square, vector<Move>& moves, int8_t side,
 												Board::CastleRight right) {
 	if (!(board->state.castle & right)) return;
 	if (board->pieces[square + side] != Empty) return;
+	if (board->pieces[square + side * 2] != Empty) return;
+	if (side < 0 && board->pieces[square + side * 3] != Empty) return;
 
 	for (Move m : attacks(other(color(board->pieces[square])))) {
 		if (m.to == square) return;
@@ -128,7 +130,7 @@ void Game::pawnMoves(Square square, vector<Move>& moves, bool capturing) {
 
 	for (int8_t d : {-1, 1}) {
 		uint8_t to = square + step * 8 + d;
-		if (board->pieces[to] != Empty || to == board->state.passant) {
+		if (capturing || board->pieces[to] != Empty || to == board->state.passant) {
 			addPawnMove(square, moves, step, d);
 		}
 	}

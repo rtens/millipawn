@@ -16,14 +16,21 @@ void Board::make(Move move) {
 		pieces[move.to] = piece(move.promote, color(p));
 	}
 
-	// En Passant
+	// Capture en passant
+	if (type(p) == Pawn) {
+		if (move.to == state.passant) {
+			if (move.from > move.to) {
+				pieces[move.to + 8] = Empty;
+			} else {
+				pieces[move.to - 8] = Empty;
+			}
+		}
+	}
+
+	// Reset and set en passant
 	state.passant = Nowhere;
 	if (type(p) == Pawn) {
-		if (move.to / 8 == 2) {
-			pieces[move.to + 8] = Empty;
-		} else if (move.to / 8 == 5) {
-			pieces[move.to - 8] = Empty;
-		} else if (move.to - move.from == 16) {
+		if (move.to - move.from == 16) {
 			state.passant = move.from + 8;
 		} else if (move.from - move.to == 16) {
 			state.passant = move.from - 8;

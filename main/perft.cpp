@@ -121,13 +121,4 @@ int main() {
 	for (auto test : tests) {
 		perft(test.first[0], test.first[1], test.second);
 	}
-
-	// Board b;
-	// Game g(&b);
-	// Parse::board(
-	// 		"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - ", b);
-	// b.make(Parse::move("a1b1"));
-	// b.undo();
-	// cout << endl << Print::board(b) << endl;
-	// enumerate(b, g, 1);	 // This depth is 0-based
 }

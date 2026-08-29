@@ -52,9 +52,18 @@ it(does_not_list_castling_without_the_rights) {
 it(does_not_allow_castling_through_pieces) {
 	Board b;
 	Game g(&b);
-	Parse::board("r1b1kb1r/3ppp/////3PPP/R1B1KB1R w KQkq ", b);
-	eq(Print::moves(g.moves(Parse::square("e1"))), "e1d1");
-	eq(Print::moves(g.moves(Parse::square("e8"))), "e8d8");
+
+	Parse::board("r2bkb1r/3ppp2/8/8/8/8/3PPP2/R2BKB1R w KQkq", b);
+	eq(Print::moves(g.moves(Parse::square("e1"))), "");
+	eq(Print::moves(g.moves(Parse::square("e8"))), "");
+
+	Parse::board("r1b1k1br/3ppp2/8/8/8/8/3PPP2/R1B1K1BR w KQkq", b);
+	eq(Print::moves(g.moves(Parse::square("e1"))), "e1d1 e1f1");
+	eq(Print::moves(g.moves(Parse::square("e8"))), "e8d8 e8f8");
+
+	Parse::board("rb2k3/3ppp2/8/8/8/8/3PPP2/RB2K3 w Qq - 0 1", b);
+	eq(Print::moves(g.moves(Parse::square("e1"))), "e1d1 e1f1");
+	eq(Print::moves(g.moves(Parse::square("e8"))), "e8d8 e8f8");
 }
 
 it(does_not_allow_castline_while_in_check) {
@@ -69,8 +78,17 @@ it(does_not_allow_castline_while_in_check) {
 it(does_not_allow_castling_through_or_into_check) {
 	Board b;
 	Game g(&b);
-	Parse::board("r3k2r/3ppp2/1B4R1/8/8/2n3q1/3PPP2/R3K2R w KQkq", b);
+	Parse::board("r3k2r/3ppp2/1B6/6R1/8/2n3q1/3PPP2/R3K2R w KQkq -", b);
 	eq(Print::moves(g.moves(Parse::square("e1"))), "e1f1");
 	b.turn = Black;
 	eq(Print::moves(g.moves(Parse::square("e8"))), "e8f8");
+}
+
+it(lets_pawn_check_empty_squares) {
+	Board b;
+	Game g(&b);
+	Parse::board("r3k2r/2PpppP1/8/8/8/8/2pPPPp1/R3K2R w KQkq -", b);
+	eq(Print::moves(g.moves(Parse::square("e1"))), "");
+	b.turn = Black;
+	eq(Print::moves(g.moves(Parse::square("e8"))), "");
 }

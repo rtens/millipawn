@@ -4,26 +4,32 @@
 #include "../../lib.h"
 using namespace Chess;
 
-it(captures_with_black_pawns_en_passant) {
-	Board b;
-	Parse::board("///4r/p", b);
-	b.make(Parse::move("a4e6"));
-	eq(Print::board(b).substr(0, 12), "8/8/4p3/8/8/");
-}
-
 it(captures_with_white_pawns_en_passant) {
 	Board b;
-	Parse::board("/P///6b/", b);
-	b.make(Parse::move("a7g3"));
-	eq(Print::board(b).substr(0, 14), "8/8/8/8/8/6P1/");
+	Parse::board("///2Pp/ w - d6", b);
+	b.make(Parse::move("c5d6"));
+	eq(Print::board(b).substr(0, 10), "8/8/3P4/8/");
+}
+
+it(captures_with_black_pawns_en_passant) {
+	Board b;
+	Parse::board("////2pP/ w - d3", b);
+	b.make(Parse::move("c4d3"));
+	eq(Print::board(b).substr(0, 14), "8/8/8/8/8/3p4/");
 }
 
 it(does_not_capture_with_other_pieces_en_passant) {
 	Board b;
-	Parse::board("/N//4rq/6b/", b);
-	b.make(Parse::move("a7g3"));
-	b.make(Parse::move("f5e6"));
-	eq(Print::board(b).substr(0, 20), "8/8/4q3/4r3/6b1/6N1/");
+	Parse::board("///2Bp/ w - d6", b);
+	b.make(Parse::move("c5d6"));
+	eq(Print::board(b).substr(0, 14), "8/8/3B4/3p4/8/");
+}
+
+it(does_not_capture_without_en_passant_set) {
+	Board b;
+	Parse::board("///2Pp/ w - -", b);
+	b.make(Parse::move("c5d6"));
+	eq(Print::board(b).substr(0, 14), "8/8/3P4/3p4/8/");
 }
 
 it(sets_en_passant_when_black_pawn_moves) {
