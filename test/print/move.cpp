@@ -4,8 +4,8 @@
 using namespace Chess;
 
 it(prints_none_move) {
-	eq(Print::move(Move{}), "");
-	eq(Print::move(Move{0}), "");
+	eq(Print::move(Move{}), "--");
+	eq(Print::move(Move{0}), "--");
 }
 
 it(prints_actual_move) {

@@ -1,7 +1,7 @@
-#include "../../lib/include/Puzzle.h"
 #include "../../lib/include/Board.h"
 #include "../../lib/include/Parse.h"
 #include "../../lib/include/Print.h"
+#include "../../lib/include/Puzzle.h"
 #include "../lib.h"
 using namespace Chess;
 
@@ -15,11 +15,12 @@ it(solves_the_puzzle_on_first_try) {
 
 it(makes_a_correct_move) {
 	Board b;
-	Puzzle p(&b, "r3k2r/R w", {
-			Parse::move("a7a8"),
-			Parse::move("e8e7"),
-			Parse::move("a8h8"),
-	});
+	Puzzle p(&b, "r3k2r/R w",
+					 {
+							 Parse::move("a7a8"),
+							 Parse::move("e8e7"),
+							 Parse::move("a8h8"),
+					 });
 	p.propose(Parse::move("a7a8"));
 	eq(Print::board(b).substr(0, 8), "R3k2r/8/");
 	eq(p.state, Puzzle::Correct);
@@ -33,6 +34,36 @@ it(makes_a_wrong_move) {
 	eq(p.state, Puzzle::Wrong);
 }
 
-it(corrects_a_wrong_move) {}
+it(corrects_a_wrong_move) {
+	Board b;
+	Puzzle p(&b, "r3k2r/R w",
+					 {
+							 Parse::move("a7a8"),
+							 Parse::move("e8e7"),
+							 Parse::move("a8h8"),
+					 });
+	p.propose(Parse::move("a7b7"));
+	p.undo();
+	p.propose(Parse::move("a7a8"));
+	eq(Print::board(b).substr(0, 8), "R3k2r/8/");
+	eq(p.state, Puzzle::Correct);
+}
 
-it(solves_the_puzzle_after_a_wrong_move) {}
+it(solves_the_puzzle_after_a_wrong_move) {
+	Board b;
+	Puzzle p(&b, "r3k2r/R w", {Parse::move("a7a8")});
+	p.propose(Parse::move("a7b7"));
+	p.undo();
+	p.propose(Parse::move("a7a8"));
+	eq(Print::board(b).substr(0, 8), "R3k2r/8/");
+	eq(p.state, Puzzle::Solved);
+}
+
+it(ignores_moves_after_a_wrong_move) {
+	Board b;
+	Puzzle p(&b, "r3k2r/R w", {Parse::move("a7a8")});
+	p.propose(Parse::move("a7b7"));
+	p.propose(Parse::move("b7a7"));
+	eq(Print::board(b).substr(0, 10), "r3k2r/1R6/");
+	eq(p.state, Puzzle::Wrong);
+}

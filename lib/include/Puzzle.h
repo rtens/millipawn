@@ -23,7 +23,9 @@ class Puzzle {
 
 	void propose(Move m);
 	void respond();
+	void undo();
 	void reset();
+	Move hint();
 
  private:
 	Board* board;

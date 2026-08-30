@@ -34,5 +34,5 @@ it(is_nowhere_move_again) {
 	b.make(Parse::move("e7e5"));
 	b.undo();
 	b.undo();
-	eq(Print::move(b.last), "");
+	eq(Print::move(b.last), "--");
 }

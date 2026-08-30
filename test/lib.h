@@ -25,8 +25,8 @@ struct Register {
 inline void should(const string actual, const string expected, const char* file,
 									 int line) {
 	if (actual != expected) {
-		throw string(file) + ":" + to_string(line) + "\n  " + actual + "\n  " +
-				expected;
+		throw string(file) + ":" + to_string(line) + "\n+ got " + actual +
+				"\n- not " + expected;
 	}
 }
 
@@ -41,7 +41,7 @@ inline int run(const Test& test) {
 		return 0;
 
 	} catch (const string& e) {
-		cout << endl << "X " << test.name << ": " << e << endl;
+		cout << endl << "X " << test.name << endl << "  " << e << endl;
 		return 1;
 	}
 }

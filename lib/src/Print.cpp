@@ -27,7 +27,7 @@ char Print::piece(Piece p) {
 
 string Print::move(Move move) {
 	if (move.from == Nowhere || move.to == Nowhere) {
-		return "";
+		return "--";
 	}
 
 	string s = square(move.from) + square(move.to);
