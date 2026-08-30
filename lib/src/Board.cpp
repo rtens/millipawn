@@ -1,23 +1,5 @@
 #include "../include/Board.h"
-
-#include "../include/Parse.h"
 using namespace Chess;
-
-Board Board::atStartingPosition() { return atPosition(StartingPosition); }
-
-Board Board::atPosition(string position) {
-	Board b;
-	Parse::position(position, b);
-	return b;
-}
-
-Board Board::fromMoves(vector<Move> moves) {
-	Board b = atStartingPosition();
-	for (Move m : moves) {
-		b.make(m);
-	}
-	return b;
-}
 
 void Board::make(Move move) {
 	if (move.from > 63 || move.to > 63) return;
@@ -150,4 +132,14 @@ void Board::undo() {
 
 	// Previous turn
 	turn = other(turn);
+}
+
+void Board::reset() {
+	for (uint8_t i = 0; i < 64; i++) {
+		pieces[i] = Empty;
+	}
+	state = State{};
+	turn = White;
+	last = Move{};
+	history = {};
 }

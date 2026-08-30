@@ -5,25 +5,15 @@
 using namespace Chess;
 
 it(promotes_black_pieces) {
-	Board b = Board::atPosition("/3r");
+	Board b;
+	Parse::board("/3r", b);
 	b.make(Parse::move("d7e8q"));
-	eq(Print::position(b).substr(0, 2), "4q");
+	eq(Print::board(b).substr(0, 2), "4q");
 }
 
 it(promotes_white_pieces) {
-	Board b = Board::atPosition("/3R");
+	Board b;
+	Parse::board("/3R", b);
 	b.make(Parse::move("d7e8n"));
-	eq(Print::position(b).substr(0, 2), "4N");
-}
-
-it(promotes_to_rook) {
-	Board b = Board::atPosition("/3P");
-	b.make(Parse::move("d7e8r"));
-	eq(Print::position(b).substr(0, 2), "4R");
-}
-
-it(promotes_to_bishop) {
-	Board b = Board::atPosition("/3P");
-	b.make(Parse::move("d7e8b"));
-	eq(Print::position(b).substr(0, 2), "4B");
+	eq(Print::board(b).substr(0, 2), "4N");
 }

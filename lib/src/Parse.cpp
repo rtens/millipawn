@@ -52,7 +52,9 @@ vector<Move> Parse::moves(const string ms) {
 	return moves;
 }
 
-void Parse::position(const string fen, Board& board) {
+void Parse::board(const string fen, Board& board) {
+	board.reset();
+
 	uint8_t spaces = 0;
 	uint8_t row = 0;
 	uint8_t col = 0;

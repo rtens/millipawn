@@ -6,8 +6,9 @@
 using namespace Chess;
 
 it(lists_moves_for_a_free_queen) {
-	Board b = Board::atPosition("///3Q");
+	Board b;
 	Game g(&b);
+	Parse::board("///3Q", b);
 	eq(Print::moves(g.moves(Parse::square("d5"))),
 		 "d5d6 d5d7 d5d8 "
 		 "d5c5 d5b5 d5a5 "
@@ -20,8 +21,9 @@ it(lists_moves_for_a_free_queen) {
 }
 
 it(lists_moves_for_a_blocked_queen) {
-	Board b = Board::atPosition("/3P/2P1P/1P1Q2P/3P/5P/P7/");
+	Board b;
 	Game g(&b);
+	Parse::board("/3P/2P1P/1P1Q2P/3P/5P/P7/", b);
 	eq(Print::moves(g.moves(Parse::square("d5"))),
 		 "d5d6 "
 		 "d5c5 "
@@ -31,8 +33,9 @@ it(lists_moves_for_a_blocked_queen) {
 }
 
 it(lists_moves_with_captures_for_a_queen) {
-	Board b = Board::atPosition("/3P/2P1P/1P1q2P/3P/5P/P7/");
+	Board b;
 	Game g(&b);
+	Parse::board("/3P/2P1P/1P1q2P/3P/5P/P7/", b);
 	eq(Print::moves(g.moves(Parse::square("d5"))),
 		 "d5d6 d5d7 "
 		 "d5c5 d5b5 "

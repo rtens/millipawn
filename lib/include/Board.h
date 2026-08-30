@@ -38,14 +38,11 @@ class Board {
 	Piece pieces[64] = {};
 	State state = {};
 	Color turn = White;
-	Move last = {};
-
-	static Board atStartingPosition();
-	static Board atPosition(string position);
-	static Board fromMoves(vector<Move> moves);
+	Move last = Move{};
 
 	void make(Move move);
 	void undo();
+	void reset();
 
  private:
 	struct Event {

@@ -20,13 +20,15 @@ it(ignores_invalid_move) {
 }
 
 it(moves_freely) {
-	Board b = Board::atPosition("/3r");
+	Board b;
+	Parse::board("/3r", b);
 	b.make(Parse::move("d7f5"));
-	eq(Print::position(b).substr(0, 10), "8/8/8/5r2/");
+	eq(Print::board(b).substr(0, 10), "8/8/8/5r2/");
 }
 
 it(captures_pieces) {
-	Board b = Board::atPosition("/2p/4n");
+	Board b;
+	Parse::board("/2p/4n", b);
 	b.make(Parse::move("e6c7"));
-	eq(Print::position(b).substr(0, 8), "8/2n5/8/");
+	eq(Print::board(b).substr(0, 8), "8/2n5/8/");
 }
