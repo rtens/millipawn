@@ -11,14 +11,16 @@ it(is_nowhere_move_in_beginning) {
 }
 
 it(is_the_last_made_move) {
-	Board b = Board::atStartingPosition();
+	Board b;
+	Parse::board(StartingPosition, b);
 	b.make(Parse::move("e2e4"));
 	b.make(Parse::move("e7e5"));
 	eq(Print::move(b.last), "e7e5");
 }
 
 it(is_previous_move_after_undo) {
-	Board b = Board::atStartingPosition();
+	Board b;
+	Parse::board(StartingPosition, b);
 	b.make(Parse::move("e2e4"));
 	b.make(Parse::move("e7e5"));
 	b.undo();
@@ -26,7 +28,8 @@ it(is_previous_move_after_undo) {
 }
 
 it(is_nowhere_move_again) {
-	Board b = Board::atStartingPosition();
+	Board b;
+	Parse::board(StartingPosition, b);
 	b.make(Parse::move("e2e4"));
 	b.make(Parse::move("e7e5"));
 	b.undo();

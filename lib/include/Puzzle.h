@@ -10,14 +10,27 @@ namespace Chess {
 
 class Puzzle {
  public:
-	bool correct = true;
-	bool solved = false;
-	bool firstTry = true;
+	enum State {
+		Wrong = 0,
+		Correct = 1,
+		Solved = 3,
+		FirstTry = 7,
+	};
 
-	Puzzle(string position, vector<Move> solution);
+	State state = Correct;
+
+	Puzzle(Board* b, string position, vector<Move> solution);
 
 	void propose(Move m);
-	Move next();
+	void respond();
+	void reset();
+
+ private:
+	Board* board;
+	string position;
+	vector<Move> solution;
+	int step = 0;
+	bool firstTry = true;
 };
 
 }	 // namespace Chess
