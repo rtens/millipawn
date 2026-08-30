@@ -4,19 +4,19 @@
 using namespace Chess;
 
 it(prints_white_pieces) {
-	eq(Print::piece(piece(Pawn, White)), 'P');
-	eq(Print::piece(piece(Rook, White)), 'R');
-	eq(Print::piece(piece(Knight, White)), 'N');
-	eq(Print::piece(piece(Bishop, White)), 'B');
-	eq(Print::piece(piece(Queen, White)), 'Q');
-	eq(Print::piece(piece(King, White)), 'K');
+	eq(Print::piece(piece(White, Pawn)), 'P');
+	eq(Print::piece(piece(White, Rook)), 'R');
+	eq(Print::piece(piece(White, Knight)), 'N');
+	eq(Print::piece(piece(White, Bishop)), 'B');
+	eq(Print::piece(piece(White, Queen)), 'Q');
+	eq(Print::piece(piece(White, King)), 'K');
 }
 
 it(prints_black_pieces) {
-	eq(Print::piece(piece(Pawn, Black)), 'p');
-	eq(Print::piece(piece(Rook, Black)), 'r');
-	eq(Print::piece(piece(Knight, Black)), 'n');
-	eq(Print::piece(piece(Bishop, Black)), 'b');
-	eq(Print::piece(piece(Queen, Black)), 'q');
-	eq(Print::piece(piece(King, Black)), 'k');
+	eq(Print::piece(piece(Black, Pawn)), 'p');
+	eq(Print::piece(piece(Black, Rook)), 'r');
+	eq(Print::piece(piece(Black, Knight)), 'n');
+	eq(Print::piece(piece(Black, Bishop)), 'b');
+	eq(Print::piece(piece(Black, Queen)), 'q');
+	eq(Print::piece(piece(Black, King)), 'k');
 }

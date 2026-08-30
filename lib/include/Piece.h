@@ -22,7 +22,7 @@ enum Color : uint8_t {
 	Black = 16,
 };
 
-inline Piece piece(Type t, Color c) { return ((uint8_t)t) | ((uint8_t)c); }
+inline Piece piece(Color c, Type t) { return ((uint8_t)c) | ((uint8_t)t); }
 inline Color color(Piece p) { return (Color)(p & 24); }
 inline Color other(Color c) { return (Color)(c ^ 24); }
 inline Type type(Piece p) { return (Type)(p & 7); }

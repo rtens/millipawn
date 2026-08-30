@@ -27,9 +27,9 @@ Type Parse::type(const char p) {
 Piece Parse::piece(const char p) {
 	Type t = type(p);
 	if (p >= 'a') {
-		return ::Chess::piece(t, Black);
+		return ::Chess::piece(Black, t);
 	}
-	return ::Chess::piece(t, White);
+	return ::Chess::piece(White, t);
 }
 
 Move Parse::move(const string move) {

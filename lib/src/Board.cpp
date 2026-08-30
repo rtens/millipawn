@@ -15,7 +15,7 @@ void Board::make(Move move) {
 
 	// Promotion
 	if (move.promote) {
-		pieces[move.to] = piece(move.promote, color(p));
+		pieces[move.to] = piece(color(p), move.promote);
 	}
 
 	// Capture en passant
@@ -102,14 +102,14 @@ void Board::undo() {
 	// En Passant
 	if (state.passant != Nowhere) {
 		if (color(pieces[e.move.from]) == White) {
-			pieces[state.passant + 8] = piece(Pawn, Black);
+			pieces[state.passant + 8] = piece(Black, Pawn);
 		} else {
-			pieces[state.passant - 8] = piece(Pawn, White);
+			pieces[state.passant - 8] = piece(White, Pawn);
 		}
 	}
 
 	// Castling
-	if (e.move.from == 4 && e.moved == piece(King, Black)) {
+	if (e.move.from == 4 && e.moved == piece(Black, King)) {
 		if (e.move.to == 2) {
 			pieces[0] = pieces[3];
 			pieces[3] = Empty;
@@ -119,7 +119,7 @@ void Board::undo() {
 			pieces[5] = Empty;
 		}
 	}
-	if (e.move.from == 60 && e.moved == piece(King, White)) {
+	if (e.move.from == 60 && e.moved == piece(White, King)) {
 		if (e.move.to == 58) {
 			pieces[56] = pieces[59];
 			pieces[59] = Empty;

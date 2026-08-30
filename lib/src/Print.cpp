@@ -32,7 +32,7 @@ string Print::move(Move move) {
 
 	string s = square(move.from) + square(move.to);
 	if (move.promote) {
-		s += piece(::Chess::piece(move.promote, Black));
+		s += piece(Chess::piece(Black, move.promote));
 	}
 	return s;
 }
