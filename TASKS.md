@@ -2,15 +2,6 @@
 
 ## Current
 
-- Refactor into smaller classes
-  - [X] Game::moves
-  - [X] Game::result
-	- [ ] Puzzle::propose
-	- [ ] Puzzle::respond
-	- [ ] Puzzle::undo
-	- [ ] Puzzle::reset
-	- [ ] Puzzle::hint
-
 
 ## Ideas: Engine
 
@@ -43,6 +34,8 @@
 
 
 ## Completed
+
+- Refactor into smaller classes
 
 - Puzzle: Seperate proposal and response
 
