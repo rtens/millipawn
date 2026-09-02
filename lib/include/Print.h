@@ -12,6 +12,6 @@ string square(Square square);
 char piece(Piece piece);
 string move(Move move);
 string moves(vector<Move> moves);
-string board(Board& board);
+string fen(Board& board);
 
 }	 // namespace Chess::Print

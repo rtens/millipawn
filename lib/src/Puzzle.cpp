@@ -51,7 +51,7 @@ void Puzzle::reset() {
 	step = 0;
 	state = Correct;
 
-	Parse::board(position, *board);
+	Parse::fen(position, *board);
 }
 
 Move Puzzle::hint() {

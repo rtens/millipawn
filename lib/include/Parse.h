@@ -13,6 +13,6 @@ Type type(const char piece);
 Piece piece(const char piece);
 Move move(const string move);
 vector<Move> moves(const string moves);
-void board(const string fen, Board& board);
+void fen(const string fen, Board& board);
 
 }	 // namespace Chess::Parse

@@ -10,7 +10,7 @@ it(undoes_a_wrong_move) {
 	Puzzle p(&b, "r3k2r/R w", {Parse::move("a7a8")});
 	p.propose(Parse::move("a7b7"));
 	p.undo();
-	eq(Print::board(b).substr(0, 9), "r3k2r/R7/");
+	eq(Print::fen(b).substr(0, 9), "r3k2r/R7/");
 }
 
 it(returns_to_correct_state) {

@@ -16,7 +16,7 @@ it(resets_board_to_puzzle_position) {
 	p.propose(Parse::move("a7a8"));
 	p.respond();
 	p.reset();
-	eq(Print::board(b).substr(0, 9), "r3k2r/R7/");
+	eq(Print::fen(b).substr(0, 9), "r3k2r/R7/");
 }
 
 it(reset_state_to_correct) {

@@ -15,5 +15,5 @@ it(starts_with_being_correct) {
 it(sets_up_the_board) {
 	Board b;
 	Puzzle p(&b, "r3k2r/R w", {});
-	eq(Print::board(b).substr(0, 9), "r3k2r/R7/");
+	eq(Print::fen(b).substr(0, 9), "r3k2r/R7/");
 }

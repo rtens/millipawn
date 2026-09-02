@@ -15,7 +15,7 @@ it(makes_the_next_move_of_the_solution) {
 					 });
 	p.propose(Parse::move("a7a8"));
 	p.respond();
-	eq(Print::board(b).substr(0, 8), "R6r/4k3/");
+	eq(Print::fen(b).substr(0, 8), "R6r/4k3/");
 	eq(p.state, Puzzle::Correct);
 }
 
@@ -43,7 +43,7 @@ it(is_ignored_if_last_move_was_wrong) {
 					 });
 	p.propose(Parse::move("a7b7"));
 	p.respond();
-	eq(Print::board(b).substr(0, 8), "r3k2r/1R");
+	eq(Print::fen(b).substr(0, 8), "r3k2r/1R");
 	eq(p.state, Puzzle::Wrong);
 }
 
@@ -52,6 +52,6 @@ it(does_nothing_if_puzzle_is_solved) {
 	Puzzle p(&b, "r3k2r/R w", {Parse::move("a7a8")});
 	p.propose(Parse::move("a7a8"));
 	p.respond();
-	eq(Print::board(b).substr(0, 8), "R3k2r/8/");
+	eq(Print::fen(b).substr(0, 8), "R3k2r/8/");
 	eq(p.state, Puzzle::FirstTry);
 }

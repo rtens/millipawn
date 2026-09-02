@@ -25,7 +25,7 @@ using namespace Chess;
 
 	Board b;
 	Game g(&b);
-	Parse::board("<fen>", b);
+	Parse::fen("<fen>", b);
 	enumerate(b, g, <depth>);
 
 	Use https://lichess.org/editor/<fen> to visualize
@@ -68,7 +68,7 @@ void perft(string name, string fen, vector<int> expecteds) {
 	cout << endl << name << endl;
 	Board b;
 	Game g(&b);
-	Parse::board(fen, b);
+	Parse::fen(fen, b);
 
 	int maxDepth = 4;
 	if (getenv("MAX_DEPTH")) {

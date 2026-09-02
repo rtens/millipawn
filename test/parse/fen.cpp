@@ -5,7 +5,7 @@ using namespace Chess;
 
 it(parses_empty_board) {
 	Board b;
-	Parse::board("", b);
+	Parse::fen("", b);
 	for (int i = 0; i < 64; i++) eq(b.pieces[i], Empty);
 	eq(b.turn, White);
 	eq(b.state.castle, Board::NoCastling);
@@ -14,7 +14,7 @@ it(parses_empty_board) {
 
 it(parses_starting_position) {
 	Board b;
-	Parse::board(StartingPosition, b);
+	Parse::fen(StartingPosition, b);
 	eq(b.pieces[0], piece(Black, Rook));
 	eq(b.pieces[1], piece(Black, Knight));
 	eq(b.pieces[2], piece(Black, Bishop));
@@ -38,7 +38,7 @@ it(parses_starting_position) {
 
 it(includes_empty_squares) {
 	Board b;
-	Parse::board("R3p2Q/3k", b);
+	Parse::fen("R3p2Q/3k", b);
 	eq(b.pieces[0], piece(White, Rook));
 	eq(b.pieces[1], Empty);
 	eq(b.pieces[2], Empty);
@@ -55,8 +55,8 @@ it(includes_empty_squares) {
 
 it(resets_the_board) {
 	Board b;
-	Parse::board("R3p/P/", b);
-	Parse::board("3p//", b);
+	Parse::fen("R3p/P/", b);
+	Parse::fen("3p//", b);
 	eq(b.pieces[0], Empty);
 	eq(b.pieces[3], piece(Black, Pawn));
 	eq(b.pieces[4], Empty);
@@ -66,29 +66,29 @@ it(resets_the_board) {
 it(parses_current_turn) {
 	Board b;
 	eq(b.turn, White);
-	Parse::board("/ b", b);
+	Parse::fen("/ b", b);
 	eq(b.turn, Black);
 }
 
 it(parses_castling_righs) {
 	Board b;
 	eq(b.state.castle, Board::NoCastling);
-	Parse::board("/ w KQkq", b);
+	Parse::fen("/ w KQkq", b);
 	eq(b.state.castle, Board::WhiteKing | Board::WhiteQueen | Board::BlackKing |
 												 Board::BlackQueen);
-	Parse::board("/ w Kq", b);
+	Parse::fen("/ w Kq", b);
 	eq(b.state.castle, Board::WhiteKing | Board::BlackQueen);
-	Parse::board("/ w Q", b);
+	Parse::fen("/ w Q", b);
 	eq(b.state.castle, Board::WhiteQueen);
-	Parse::board("/ w -", b);
+	Parse::fen("/ w -", b);
 	eq(b.state.castle, Board::NoCastling);
 }
 
 it(parses_en_passant_square) {
 	Board b;
 	eq(b.state.passant, Nowhere);
-	Parse::board("/ w - e3", b);
+	Parse::fen("/ w - e3", b);
 	eq(b.state.passant, 44);
-	Parse::board("/ w - -", b);
+	Parse::fen("/ w - -", b);
 	eq(b.state.passant, Nowhere);
 }
