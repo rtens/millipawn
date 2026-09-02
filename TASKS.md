@@ -4,8 +4,6 @@
 
 - Parse PGN for Puzzle
 
-- Any Checkmate solves a Puzzle
-
 
 ## Ideas: Engine
 

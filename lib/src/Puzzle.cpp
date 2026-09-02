@@ -4,7 +4,7 @@
 #include "../include/Print.h"
 using namespace Chess;
 
-Puzzle::Puzzle(Board* b, string p, vector<Move> s) {
+Puzzle::Puzzle(Board* b, string p, vector<Move> s) : game(b) {
 	board = b;
 	position = p;
 	solution = s;
@@ -17,20 +17,22 @@ void Puzzle::propose(Move m) {
 
 	board->make(m);
 
-	if (Print::move(m) != Print::move(solution[step])) {
+	if (game.result() == Game::Checkmate) {
+		step++;
+		state = firstTry ? FirstTry : Solved;
+
+	} else if (Print::move(m) != Print::move(solution[step])) {
 		firstTry = false;
 		state = Wrong;
-		return;
-	}
 
-	step++;
-
-	if (step == solution.size()) {
+	} else if (step + 1 == solution.size()) {
+		step++;
 		state = firstTry ? FirstTry : Solved;
-		return;
-	}
 
-	state = Correct;
+	} else {
+		step++;
+		state = Correct;
+	}
 }
 
 void Puzzle::undo() {

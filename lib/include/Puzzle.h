@@ -5,6 +5,7 @@
 using namespace std;
 
 #include "Board.h"
+#include "Game.h"
 
 namespace Chess {
 
@@ -29,6 +30,7 @@ class Puzzle {
 
  private:
 	Board* board;
+	Game game;
 	string position;
 	vector<Move> solution;
 	int step = 0;

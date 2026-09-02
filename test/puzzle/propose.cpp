@@ -67,3 +67,19 @@ it(ignores_moves_after_a_wrong_move) {
 	eq(Print::board(b).substr(0, 10), "r3k2r/1R6/");
 	eq(p.state, Puzzle::Wrong);
 }
+
+it(solves_the_puzzle_on_first_try_with_any_checkmate) {
+	Board b;
+	Puzzle p(&b, "2k/R3R/ w", {Parse::move("a7a8")});
+	p.propose(Parse::move("e7e8"));
+	eq(p.state, Puzzle::FirstTry);
+}
+
+it(solves_the_puzzle_on_second_try_with_any_checkmate) {
+	Board b;
+	Puzzle p(&b, "2k/R3R/ w", {Parse::move("a7a8")});
+	p.propose(Parse::move("e7c7"));
+	p.undo();
+	p.propose(Parse::move("e7e8"));
+	eq(p.state, Puzzle::Solved);
+}
