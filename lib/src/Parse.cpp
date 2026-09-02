@@ -3,6 +3,7 @@
 #include <sstream>
 
 #include "../include/Board.h"
+#include "../include/Game.h"
 using namespace Chess;
 
 Square Chess::Parse::square(const string s) {
@@ -101,6 +102,95 @@ void Parse::fen(const string fen, Board& board) {
 				if (c == '-') break;
 				board.state.passant = square(string{c, fen[++i]});
 				break;
+		}
+	}
+}
+
+void Parse::pgn(const string pgn, Board& board) {
+	Game game(&board);
+
+	stringstream token;
+	for (int i = 0; i < pgn.length(); i++) {
+		char c = pgn[i];
+
+		if (c == 'x') continue;
+		if (c == '=') token << c;
+		if (c == '-') token << c;
+		if (c >= 'a' && c <= 'z') token << c;
+		if (c >= 'A' && c <= 'Z') token << c;
+		if (c >= '0' && c <= '9') token << c;
+
+		if (i == pgn.length() - 1 || pgn[i + 1] == ' ') {
+			string move = token.str();
+			token.str("");
+			token.clear();
+
+			if (move.length() < 2) return;
+
+			if (move == "O-O-O") {
+				if (board.turn == White) {
+					board.make(Move{60, 58});
+				} else {
+					board.make(Move{4, 2});
+				}
+
+			} else if (move == "O-O") {
+				if (board.turn == White) {
+					board.make(Move{60, 62});
+				} else {
+					board.make(Move{4, 6});
+				}
+
+			} else {
+				Type promote = Nobody;
+				if (move.length() >= 4 && move[move.length() - 2] == '=') {
+					promote = Parse::type(move[move.length() - 1]);
+					move = move.substr(0, move.length() - 2);
+				}
+
+				Square to = Parse::square(move.substr(move.length() - 2));
+				move = move.substr(0, move.length() - 2);
+
+				Type type = Pawn;
+				if (move[0] > 'A' && move[0] < 'Z') {
+					type = Parse::type(move[0]);
+					move = move.substr(1);
+				}
+
+				Square row = Nowhere;
+				Square col = Nowhere;
+				if (move.length() == 1) {
+					if (move[0] >= 'a' && move[0] <= 'h') {
+						col = Parse::square(move + "1") % 8;
+					} else if (move[0] >= '1' && move[0] <= '8') {
+						row = Parse::square("a" + move) / 8;
+					}
+				} else if (move.length() == 2) {
+					Square s = Parse::square(move);
+					row = s / 8;
+					col = s % 8;
+				}
+
+				Piece piece = Chess::piece(board.turn, type);
+				bool found = false;
+				for (int i = 0; i < 64; i++) {
+					if (col != Nowhere && i % 8 != col) continue;
+					if (row != Nowhere && i / 8 != row) continue;
+					if (board.pieces[i] != piece) continue;
+
+					for (Move m : game.moves(i)) {
+						if (promote && m.promote != promote) continue;
+						if (m.to != to) continue;
+						board.make(m);
+						found = true;
+						break;
+					}
+				}
+
+				if (!found) {
+					return;
+				}
+			}
 		}
 	}
 }

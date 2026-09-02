@@ -14,5 +14,6 @@ Piece piece(const char piece);
 Move move(const string move);
 vector<Move> moves(const string moves);
 void fen(const string fen, Board& board);
+void pgn(const string pgn, Board& board);
 
 }	 // namespace Chess::Parse

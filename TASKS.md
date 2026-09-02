@@ -2,8 +2,6 @@
 
 ## Current
 
-- Parse PGN for Puzzle
-
 
 ## Ideas: Engine
 
