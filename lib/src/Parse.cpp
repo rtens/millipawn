@@ -173,7 +173,7 @@ void Parse::pgn(const string pgn, Board& board) {
 
 				Piece piece = Chess::piece(board.turn, type);
 				bool found = false;
-				for (int i = 0; i < 64; i++) {
+				for (int i = 0; i < 64 && !found; i++) {
 					if (col != Nowhere && i % 8 != col) continue;
 					if (row != Nowhere && i / 8 != row) continue;
 					if (board.pieces[i] != piece) continue;
@@ -181,6 +181,7 @@ void Parse::pgn(const string pgn, Board& board) {
 					for (Move m : game.moves(i)) {
 						if (promote && m.promote != promote) continue;
 						if (m.to != to) continue;
+
 						board.make(m);
 						found = true;
 						break;

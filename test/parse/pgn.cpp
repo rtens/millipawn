@@ -16,6 +16,7 @@ it(pawn_move) {
 	Parse::fen("//////P2P", b);
 	Parse::pgn("d3", b);
 	eq(Print::fen(b).substr(0, 18), "8/8/8/8/8/3P4/P7/8");
+	eq(Print::move(b.last), "d2d3");
 }
 
 it(piece_move) {
@@ -30,6 +31,7 @@ it(several_moves) {
 	Parse::fen("r///2P", b);
 	Parse::pgn("c6 Ra6", b);
 	eq(Print::fen(b).substr(0, 18), "8/8/r1P5/8/8/8/8/8");
+	eq(Print::move(b.last), "a8a6");
 }
 
 it(file_disambiguation) {
@@ -114,4 +116,17 @@ it(castle_king_side_black) {
 	Parse::fen("r3k2r b kq", b);
 	Parse::pgn("O-O", b);
 	eq(Print::fen(b).substr(0, 19), "r4rk1/8/8/8/8/8/8/8");
+}
+
+it(parses_full_game) {
+	string pgn =
+			"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Qd2 a6 O-O-O Rb8 Kb1 b5 cxb5 "
+			"axb5 Bxb5 Bd7 Bxc6 Bxc6 d5 Bd7 Nge2 c6 g4 cxd5 exd5 Qa5 b3 Rfc8 Bd4 e5 "
+			"dxe6 Bxe6 Nc1 Qa8 g5 Bf5+ Ka1 Nh5 Bxg7 Nxg7 Rhe1 Qxf3 Re3 Qc6 Qxd6 Qg2 "
+			"Qd2 Qg4 h3 Qb4 Kb2 Qa5 Nd5";
+	string fen = "1rr3k1/5pnp/6p1/q2N1bP1/8/1P2R2P/PK1Q4/2NR4 b - - 0 1";
+	Board b;
+	Parse::fen(StartingPosition, b);
+	Parse::pgn(pgn, b);
+	eq(Print::fen(b), fen);
 }
