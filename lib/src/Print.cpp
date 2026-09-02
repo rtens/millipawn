@@ -1,8 +1,8 @@
-#include "../include/Print.h"
+#include "../include/Chess/Print.h"
 
 #include <sstream>
 
-#include "../include/Board.h"
+#include "../include/Chess/Board.h"
 using namespace Chess;
 
 string Print::square(Square s) {

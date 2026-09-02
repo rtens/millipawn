@@ -1,4 +1,4 @@
-#include "../include/Board.h"
+#include "../include/Chess/Board.h"
 using namespace Chess;
 
 void Board::make(Move move) {

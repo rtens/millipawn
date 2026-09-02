@@ -1,5 +1,5 @@
-#include "../../lib/include/Parse.h"
-#include "../../lib/include/Print.h"
+#include "../../lib/include/Chess/Parse.h"
+#include "../../lib/include/Chess/Print.h"
 #include "../lib.h"
 
 using namespace Chess;

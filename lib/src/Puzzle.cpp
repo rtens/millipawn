@@ -1,7 +1,7 @@
-#include "../include/Puzzle.h"
+#include "../include/Chess/Puzzle.h"
 
-#include "../include/Parse.h"
-#include "../include/Print.h"
+#include "../include/Chess/Parse.h"
+#include "../include/Chess/Print.h"
 using namespace Chess;
 
 Puzzle::Puzzle(Board* b, string p, vector<Move> s) : game(b) {

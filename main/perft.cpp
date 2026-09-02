@@ -3,10 +3,10 @@
 #include <map>
 using namespace std;
 
-#include "../lib/include/Board.h"
-#include "../lib/include/Game.h"
-#include "../lib/include/Parse.h"
-#include "../lib/include/Print.h"
+#include "../lib/include/Chess/Board.h"
+#include "../lib/include/Chess/Game.h"
+#include "../lib/include/Chess/Parse.h"
+#include "../lib/include/Chess/Print.h"
 using namespace Chess;
 
 // From https://chessprogramming.org/Perft_Results

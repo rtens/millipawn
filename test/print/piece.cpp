@@ -1,4 +1,4 @@
-#include "../../lib/include/Print.h"
+#include "../../lib/include/Chess/Print.h"
 #include "../lib.h"
 
 using namespace Chess;

@@ -1,9 +1,9 @@
-#include "../include/Parse.h"
+#include "../include/Chess/Parse.h"
 
 #include <sstream>
 
-#include "../include/Board.h"
-#include "../include/Game.h"
+#include "../include/Chess/Board.h"
+#include "../include/Chess/Game.h"
 using namespace Chess;
 
 Square Chess::Parse::square(const string s) {

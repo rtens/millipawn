@@ -1,4 +1,4 @@
-#include "../include/Game.h"
+#include "../include/Chess/Game.h"
 using namespace Chess;
 
 #include <algorithm>
