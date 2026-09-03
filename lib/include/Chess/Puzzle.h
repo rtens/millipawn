@@ -20,18 +20,16 @@ class Puzzle {
 
 	State state = Correct;
 
-	Puzzle(Board* b, string position, vector<Move> solution);
+	Puzzle(Board* b, vector<Move> solution);
 
 	void propose(Move m);
 	void respond();
 	void undo();
-	void reset();
 	Move hint();
 
  private:
 	Board* board;
 	Game game;
-	string position;
 	vector<Move> solution;
 	int step = 0;
 	bool firstTry = true;

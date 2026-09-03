@@ -4,12 +4,9 @@
 #include "../include/Chess/Print.h"
 using namespace Chess;
 
-Puzzle::Puzzle(Board* b, string p, vector<Move> s) : game(b) {
+Puzzle::Puzzle(Board* b, vector<Move> s) : game(b) {
 	board = b;
-	position = p;
 	solution = s;
-
-	reset();
 }
 
 void Puzzle::propose(Move m) {
@@ -47,14 +44,8 @@ void Puzzle::respond() {
 	step++;
 }
 
-void Puzzle::reset() {
-	step = 0;
-	state = Correct;
-
-	Parse::fen(position, *board);
-}
-
 Move Puzzle::hint() {
 	if (step == solution.size()) return Move{};
+	firstTry = false;
 	return solution[step];
 }
