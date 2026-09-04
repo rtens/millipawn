@@ -2,20 +2,23 @@
 
 ## Current
 
-
-## Ideas: Engine
-
 - Best evaluation response
+
+
+## Planned
 
 - Deep search
 
-- Alpha-beta pruning
-
-- Order moves
-
 - Captures extension
 
+- Alpha-beta pruning
+
+- Move order
+
 - Piece square tables
+
+
+## Ideas: Engine
 
 - Openings
 

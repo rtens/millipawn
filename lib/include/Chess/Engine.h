@@ -7,13 +7,16 @@ namespace Chess {
 
 class Engine {
  public:
-	Engine(Board* board) : board(board), game(board) {}
+	enum Level { Random, Level1 };
+
+	Engine(Board* board, Level level, int seed = 0);
 
 	void respond();
 
  private:
 	Board* board;
 	Game game;
+	Level level;
 };
 
 }	 // namespace Chess
